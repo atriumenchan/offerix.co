@@ -60,6 +60,11 @@ export default async function Home() {
           </article>
         </section>
 
+        <figure className="border-y border-ink bg-surface">
+          <img src="/photos/type-case.jpg" alt="A drawer of metal letterpress type, each character cut before a page can be printed." className="max-h-[540px] w-full object-cover object-[center_40%]" />
+          <figcaption className="mx-auto max-w-[1180px] px-5 py-2 font-mono text-[11px] text-faint sm:px-8">Photograph by Amador Loureiro, Unsplash License. An offer is set in type before a publisher is allowed to run it.</figcaption>
+        </figure>
+
         <section id="fields" className="border-y border-ink bg-surface">
           <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8">
             <h2 className="font-display text-[2.6rem] leading-none">Ten fields before anyone gets a link.</h2>
