@@ -53,7 +53,7 @@ export function MarketingFooter() {
           <p className="mt-3 max-w-xs text-[14px] leading-relaxed">The offer sheet for who may run it, what it pays, and what it has earned.</p>
         </div>
         <FooterColumn title="Sheet" links={[["The sheet", "/sheet"], ["Approvals", "/approvals"], ["Wires", "/wires"], ["Earnings", "/earnings"], ["Partners", "/partners"]]} />
-        <FooterColumn title="Floor" links={[["Sign in", "/login"], ["Redirect specification", "/click-tracker"], ["Terms", "/terms"], ["Privacy", "/privacy"], ["marketing@offerix.co", "mailto:marketing@offerix.co"]]} />
+        <FooterColumn title="Floor" links={[["Sign in", "/login"], ["Documentation", "/docs"], ["Redirect specification", "/click-tracker"], ["Terms", "/terms"], ["Privacy", "/privacy"], ["marketing@offerix.co", "mailto:marketing@offerix.co"]]} />
       </div>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-5 py-5 text-[12.5px] sm:px-8">

@@ -64,6 +64,18 @@ export default async function Home() {
           <img src="/photos/type-case.jpg" alt="A drawer of metal letterpress type, each character cut before a page can be printed." className="max-h-[540px] w-full object-cover object-[center_40%]" />
           <figcaption className="mx-auto max-w-[1180px] px-5 py-2 font-mono text-[11px] text-faint sm:px-8">Photograph by Amador Loureiro, Unsplash License. An offer is set in type before a publisher is allowed to run it.</figcaption>
         </figure>
+        <section className="mx-auto max-w-[1180px] px-5 py-10 sm:px-8" aria-label="Offer path">
+          <svg viewBox="0 0 1000 120" className="h-auto w-full" role="img" aria-label="Ask, approve, link, wire, then pay. The same offer owns every step.">
+            <rect width="1000" height="120" fill="#f6efe6" />
+            {["Ask", "Approve", "Link", "Wire", "Pay"].map((label, index) => (
+              <g key={label} transform={`translate(${20 + index * 196} 24)`}>
+                <rect width="160" height="72" fill="none" stroke="#1c1914" />
+                <text x="16" y="30" fill="#d63c1e" fontFamily="IBM Plex Mono, ui-monospace, monospace" fontSize="12">0{index + 1}</text>
+                <text x="16" y="54" fill="#1c1914" fontFamily="Bricolage Grotesque, sans-serif" fontSize="22">{label}</text>
+              </g>
+            ))}
+          </svg>
+        </section>
 
         <section id="fields" className="border-y border-ink bg-surface">
           <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8">
