@@ -2,9 +2,18 @@ import { requireAdmin } from "@/lib/auth";
 import { Shell, type NavGroup } from "@/components/shell";
 
 const groups: NavGroup[] = [
-  { label: "Overview", items: [{ href: "/dashboard", label: "Dashboard", icon: "dashboard" }] },
+  { label: "Floor", items: [{ href: "/dashboard", label: "The floor", icon: "dashboard" }] },
   {
-    label: "Tracking",
+    label: "Offers",
+    items: [
+      { href: "/offers", label: "Offers", icon: "offer" },
+      { href: "/advertisers", label: "Advertisers", icon: "building" },
+      { href: "/affiliates", label: "Affiliates", icon: "users" },
+      { href: "/sync", label: "Offer sync", icon: "sync" },
+    ],
+  },
+  {
+    label: "Running",
     items: [
       { href: "/clicks", label: "Clicks", icon: "click" },
       { href: "/conversions", label: "Conversions", icon: "target" },
@@ -14,26 +23,17 @@ const groups: NavGroup[] = [
     ],
   },
   {
-    label: "Management",
-    items: [
-      { href: "/offers", label: "Offers", icon: "offer" },
-      { href: "/advertisers", label: "Advertisers", icon: "building" },
-      { href: "/affiliates", label: "Affiliates", icon: "users" },
-      { href: "/sync", label: "Offer sync", icon: "sync" },
-    ],
-  },
-  {
-    label: "Analytics",
+    label: "Money",
     items: [
       { href: "/reports", label: "Reports", icon: "chart" },
       { href: "/payouts", label: "Payouts", icon: "wallet" },
     ],
   },
   {
-    label: "System",
+    label: "Rules",
     items: [
-      { href: "/fraud", label: "Fraud monitoring", icon: "shield" },
-      { href: "/google", label: "Google compliance", icon: "badge" },
+      { href: "/fraud", label: "Traffic quality", icon: "shield" },
+      { href: "/google", label: "Google Ads", icon: "badge" },
       { href: "/settings", label: "Settings", icon: "settings" },
       { href: "/help", label: "Help", icon: "help" },
     ],

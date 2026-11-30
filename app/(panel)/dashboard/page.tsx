@@ -8,7 +8,7 @@ import { MoneyChart, ShareBar, TrafficChart } from "@/components/charts";
 import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icons";
 
-export const metadata = { title: "Dashboard" };
+export const metadata = { title: "The floor" };
 
 const RANGES = [7, 14, 30] as const;
 
@@ -38,8 +38,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   return (
     <div>
       <PageHeader
-        title="Dashboard"
-        description={`Live totals for ${data.from} to ${data.to}, IST. Fraud and blocked clicks are left out of the totals.`}
+        title="The floor"
+        description={`Offers first, for ${data.from} to ${data.to}, IST. Fraud and blocked clicks stay out of the totals. Profit is revenue minus payout on approved conversions.`}
         action={
           <>
             <Tabs className="" items={RANGES.map((value) => ({ href: `/dashboard?range=${value}`, label: `${value} days`, active: value === days }))} />
@@ -48,7 +48,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <Card title="Offers on the floor" description="By revenue in this period" padded={false} action={<Link className={`${linkClass} text-[13px]`} href={`/reports?${reportQuery}&group=offer`}>All offers</Link>}>
+        <Leaderboard rows={data.topOffers} max={maxOffer} currency={currency} hrefFor={(id) => `/reports/detail?${reportQuery}&offer_id=${id}`} empty="No offer traffic in this period." />
+      </Card>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Clicks" value={num(totals.clicks)} hint={change(totals.clicks, previous.clicks)} icon="click" />
         <Stat label="Unique clicks (by IP)" value={num(data.uniqueClicks)} hint={`${num(data.flaggedClicks)} flagged or blocked`} icon="users" />
         <Stat label="Conversions" value={num(totals.conversions)} hint={`CR ${percent(cr)} · ${change(totals.conversions, previous.conversions)}`} icon="target" tone="success" />
@@ -68,11 +72,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </Card>
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <Card title="Top offers" description="By revenue in this period" padded={false} action={<Link className={`${linkClass} text-[13px]`} href={`/reports?${reportQuery}&group=offer`}>All offers</Link>}>
-          <Leaderboard rows={data.topOffers} max={maxOffer} currency={currency} hrefFor={(id) => `/reports/detail?${reportQuery}&offer_id=${id}`} empty="No offer traffic in this period." />
-        </Card>
-        <Card title="Top affiliates" description="By revenue in this period" padded={false} action={<Link className={`${linkClass} text-[13px]`} href={`/reports?${reportQuery}&group=affiliate`}>All affiliates</Link>}>
+      <div className="mt-4">
+        <Card title="Publishers on those offers" description="By revenue in this period" padded={false} action={<Link className={`${linkClass} text-[13px]`} href={`/reports?${reportQuery}&group=affiliate`}>All affiliates</Link>}>
           <Leaderboard rows={data.topAffiliates} max={maxAffiliate} currency={currency} hrefFor={(id) => `/reports/detail?${reportQuery}&affiliate_id=${id}`} empty="No affiliate traffic in this period." />
         </Card>
       </div>

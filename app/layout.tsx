@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const fonts = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap";
+const fonts = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesk:opsz,wght@12..96,560;12..96,720&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap";
 
 export const metadata: Metadata = {
   title: { default: "Offerix", template: "%s · Offerix" },
-  description: "Offerix is a click, conversion and payout tracker for affiliate campaigns.",
+  description: "Offerix is the offer sheet for performance teams: who may run an offer, what it pays, and what it has earned.",
 };
 
-export const viewport: Viewport = { themeColor: "#0b1222" };
+export const viewport: Viewport = { themeColor: "#f6efe6" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
