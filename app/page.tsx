@@ -77,6 +77,28 @@ export default async function Home() {
           </svg>
         </section>
 
+        <section className="border-y border-ink" aria-label="Illustrative sheet">
+          <div className="mx-auto max-w-[1180px] px-5 py-10 sm:px-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-display text-[2rem] leading-none">One offer, three figures</h2>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand">Illustrative. Not live traffic.</p>
+            </div>
+            <dl className="mt-6 grid border border-ink sm:grid-cols-3">
+              {[
+                ["Clicks on the offer", "1"],
+                ["Approved conversions", "1"],
+                ["Profit", "revenue − payout"],
+              ].map(([label, value]) => (
+                <div key={label} className="border-b border-ink px-4 py-4 last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0">
+                  <dt className="font-mono text-[11px] uppercase tracking-wider text-faint">{label}</dt>
+                  <dd className="mt-2 font-display text-[1.8rem] leading-none">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-[14px] text-muted">The floor opens on the offers. These three figures are the shape of one sheet, not a count of publishers.</p>
+          </div>
+        </section>
+
         <section id="fields" className="border-y border-ink bg-surface">
           <div className="mx-auto max-w-[1180px] px-5 py-14 sm:px-8">
             <h2 className="font-display text-[2.6rem] leading-none">Ten fields before anyone gets a link.</h2>
